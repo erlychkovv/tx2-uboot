@@ -7,16 +7,16 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y git build-essential gcc-aarch64-linux-gnu bison flex libssl-dev swig python3-dev python3-setuptools device-tree-compiler
+          sudo apt-get install -y git build-essential gcc-aarch64-linux-gnu bison flex libssl-dev libgnutls28-dev swig python3-dev python3-setuptools device-tree-compiler
       - name: Build ATF
         run: |
-          git clone --depth 1 https://github.com
+          git clone --depth 1 git://git.trustedfirmware.org/TF-A/trusted-firmware-a.git arm-trusted-firmware
           make -C arm-trusted-firmware CROSS_COMPILE=aarch64-linux-gnu- PLAT=sun50i_h616 bl31
       - name: Build U-Boot
         run: |
-          git clone --depth 1 https://denx.de
+          git clone --depth 1 git://source.denx.de/u-boot/u-boot.git u-boot
           cd u-boot
-          make CROSS_COMPILE=aarch64-linux-gnu- transpeed-8k618-t_defconfig
+          make CROSS_COMPILE=aarch64-linux-gnu- orangepi_zero3_defconfig
           cat << 'EOF' >> .config
           CONFIG_DRAM_CLK=720
           CONFIG_DRAM_TYPE=7
